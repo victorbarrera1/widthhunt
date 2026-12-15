@@ -1,0 +1,7 @@
+# Project-scoped Codex config (Codex reads .codex/config.toml only in trusted projects).
+# The same table also works in ~/.codex/config.toml.
+[mcp_servers.widthhunt]
+command = "widthhunt-mcp"
+args = []
+# A full exact scan of 360-720 px in two languages measures 722 widths; give it time.
+tool_timeout_sec = 600
