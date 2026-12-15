@@ -1,0 +1,44 @@
+{
+  "description": "Same broken header with a 240px side panel. The bands follow the header width, so they move 240px to the right: 615-621px and 943-950px (Spanish).",
+  "target": {
+    "file": "site/header.html",
+    "query": {
+      "variant": "broken"
+    }
+  },
+  "control": {
+    "role": "button",
+    "name": {
+      "en": "Save",
+      "es": "Guardar cambios"
+    }
+  },
+  "locales": [
+    "en",
+    "es"
+  ],
+  "localeBinding": {
+    "query": "lang"
+  },
+  "panelWidths": [
+    0,
+    240
+  ],
+  "panelBinding": {
+    "query": "panel"
+  },
+  "widths": {
+    "min": 600,
+    "max": 960,
+    "step": 24
+  },
+  "height": 480,
+  "container": ".header",
+  "wait": {
+    "fonts": true,
+    "selector": "body[data-ready=\"1\"]"
+  },
+  "mode": "sample",
+  "refine": true,
+  "clickTimeoutMs": 400
+}

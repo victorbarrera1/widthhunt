@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WidthHunt fixture · editor header</title>
+<!--
+  Synthetic fixture for WidthHunt. Every failure below is deliberate.
+  All bands depend on the width of the header container (viewport width
+  minus the side panel), so a wider panel moves the bands to wider viewports.
+
+  Query parameters:
+    variant=broken|fixed   broken (default) keeps the synthetic bugs, fixed removes them
+    lang=en|es             interface language (falls back to the browser language)
+    panel=<px>             side panel width, 0 by default
+
+  Header container width bands (variant=broken):
+    375-381  every language   a promo banner covers the Save button      -> blocked
+    540-560  every language   a decorative sparkle sits over the button  -> NOT blocked (pointer-events: none)
+    600-612  every language   the button label is cut and the page scrolls sideways -> visual only
+    703-710  Spanish only     the compact Spanish rule pushes the actions out of the clipped header -> blocked
+-->
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { display: flex; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1b1f; }
+  .panel { flex: 0 0 var(--panel, 0px); width: var(--panel, 0px); overflow: hidden; background: #f1f1f5; border-right: 1px solid #d9d9e0; box-sizing: border-box; }
+  .panel:empty, .panel[data-width="0"] { border-right: 0; }
+  .main { flex: 1 1 auto; min-width: 0; }
+  .header { container-type: inline-size; container-name: hdr; position: relative; border-bottom: 1px solid #e3e3ea; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; box-sizing: border-box; overflow: clip; }
+  .title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .actions { display: flex; gap: 8px; flex: 0 0 auto; }
+  button { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid #9a9aa8; background: #fff; white-space: nowrap; cursor: pointer; }
+  .save { background: #1f5eff; border-color: #1f5eff; color: #fff; }
+  .promo { display: none; position: absolute; inset: 0; z-index: 5; background: #ffe7a3; padding: 0 12px; line-height: 56px; overflow: hidden; white-space: nowrap; }
+  .sparkle { display: none; position: absolute; top: 0; right: 0; width: 220px; height: 56px; z-index: 6; pointer-events: none; opacity: .45; background: repeating-linear-gradient(45deg, #ff7ad9 0 6px, transparent 6px 14px); }
+  .crumbs { display: none; padding: 4px 12px; color: #555; white-space: nowrap; box-sizing: border-box; }
+  .status { padding: 16px 12px; color: #555; }
+
+  /* Band 1, every language: a promo banner covers the whole header, Save included. */
+  @container hdr (min-width: 375px) and (max-width: 381px) {
+    html:not(.fixed) .promo { display: block; }
+  }
+  /* Decorative band, every language: the sparkle lets clicks through, so it must not count as a block. */
+  @container hdr (min-width: 540px) and (max-width: 560px) {
+    .sparkle { display: block; }
+  }
+  /* Visual-only band, every language: the label is cut and a breadcrumb row overflows sideways. */
+  @container hdr (min-width: 600px) and (max-width: 612px) {
+    html:not(.fixed) .save { max-width: 30px; overflow: hidden; text-overflow: ellipsis; }
+    html:not(.fixed) .crumbs { display: block; width: calc(100% + 24px); }
+  }
+  /* Band 2, Spanish only: the compact rule for the longer label moves the actions out of the clipped bar. */
+  @container hdr (min-width: 703px) and (max-width: 710px) {
+    html:not(.fixed):lang(es) .actions { transform: translateX(calc(100% + 48px)); }
+  }
+</style>
+</head>
+<body>
+  <aside class="panel" aria-label="Side panel"></aside>
+  <main class="main">
+    <header class="header">
+      <div class="bar">
+        <span class="title" data-i18n="title"></span>
+        <div class="actions">
+          <button type="button" class="share" data-i18n="share"></button>
+          <button type="button" class="save" data-i18n="save"></button>
+        </div>
+      </div>
+      <div class="promo" data-i18n="promo"></div>
+      <div class="sparkle" aria-hidden="true"></div>
+      <div class="crumbs" data-i18n="crumbs"></div>
+    </header>
+    <p class="status" role="status" data-i18n="idle"></p>
+  </main>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var strings = {
+      en: { title: "Quarterly report draft", share: "Share", save: "Save", promo: "Try the new editor today, it is free for 30 days", crumbs: "Workspace / Reports / 2026 / Quarterly report draft / Final review / Version history", idle: "No changes saved yet.", saved: "Saved." },
+      es: { title: "Borrador del informe trimestral", share: "Compartir", save: "Guardar cambios", promo: "Prueba el nuevo editor hoy, es gratis por 30 días", crumbs: "Espacio / Informes / 2026 / Borrador del informe trimestral / Revisión final / Historial", idle: "Aún no hay cambios guardados.", saved: "Cambios guardados." }
+    };
+    var lang = params.get("lang") || ((navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+    if (!strings[lang]) lang = "en";
+    var t = strings[lang];
+    var root = document.documentElement;
+    root.lang = lang;
+    if (params.get("variant") === "fixed") root.classList.add("fixed");
+    var panel = Math.max(0, parseInt(params.get("panel") || "0", 10) || 0);
+    root.style.setProperty("--panel", panel + "px");
+    document.querySelector(".panel").setAttribute("data-width", String(panel));
+    var status = document.querySelector(".status");
+    document.querySelector(".save").addEventListener("click", function () { status.textContent = t.saved; });
+    // Content arrives a little later, like a real app that fetches its strings.
+    setTimeout(function () {
+      document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+      document.body.setAttribute("data-ready", "1");
+    }, 120);
+  })();
+</script>
+</body>
+</html>
