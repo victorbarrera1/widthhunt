@@ -1,0 +1,13 @@
+export { scan, buildIntervals, type ScanOptions } from "./scan.js";
+export { runScan, playwrightProbeFactory, type ProbeFactory } from "./run.js";
+export { parseConfig, loadConfigFile, applyOverrides, ConfigError, configSchema, type ConfigOverrides } from "./config.js";
+export { classify, parseClickError } from "./classify.js";
+export { planWidths, gaps, runs } from "./plan.js";
+export { toHuman, toJson } from "./report.js";
+export { buildReproTest } from "./emit-test.js";
+export { PlaywrightProbe, sessionUrl } from "./probe/playwright.js";
+export { BrowserUnavailableError, TargetError, type Probe, type ProbeSession, type SessionOptions } from "./probe/types.js";
+export { createServer } from "./mcp-server.js";
+export { EXIT } from "./exit-codes.js";
+export { VERSION } from "./version.js";
+export type * from "./types.js";
