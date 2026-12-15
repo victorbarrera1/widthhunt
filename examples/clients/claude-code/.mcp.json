@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "widthhunt": {
+      "type": "stdio",
+      "command": "widthhunt-mcp",
+      "args": []
+    }
+  }
+}
