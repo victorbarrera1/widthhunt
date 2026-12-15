@@ -1,0 +1,43 @@
+{
+  "description": "Same header with the bugs fixed. Expected: no blocking or visual interval; the decorative layer at 540-560px is not a block.",
+  "target": {
+    "file": "site/header.html",
+    "query": {
+      "variant": "fixed"
+    }
+  },
+  "control": {
+    "role": "button",
+    "name": {
+      "en": "Save",
+      "es": "Guardar cambios"
+    }
+  },
+  "locales": [
+    "en",
+    "es"
+  ],
+  "localeBinding": {
+    "query": "lang"
+  },
+  "panelWidths": [
+    0
+  ],
+  "panelBinding": {
+    "query": "panel"
+  },
+  "widths": {
+    "min": 360,
+    "max": 720,
+    "step": 24
+  },
+  "height": 480,
+  "container": ".header",
+  "wait": {
+    "fonts": true,
+    "selector": "body[data-ready=\"1\"]"
+  },
+  "mode": "exact",
+  "refine": true,
+  "clickTimeoutMs": 400
+}

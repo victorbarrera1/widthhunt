@@ -1,0 +1,16 @@
+{
+  "description": "Synthetic editor header with deliberate bugs. Blocking bands: 375-381px (every language) and 703-710px (Spanish only), with panel 0px.",
+  "target": { "file": "site/header.html", "query": { "variant": "broken" } },
+  "control": { "role": "button", "name": { "en": "Save", "es": "Guardar cambios" } },
+  "locales": ["en", "es"],
+  "localeBinding": { "query": "lang" },
+  "panelWidths": [0],
+  "panelBinding": { "query": "panel" },
+  "widths": { "min": 360, "max": 720, "step": 24 },
+  "height": 480,
+  "container": ".header",
+  "wait": { "fonts": true, "selector": "body[data-ready=\"1\"]" },
+  "mode": "exact",
+  "refine": true,
+  "clickTimeoutMs": 400
+}

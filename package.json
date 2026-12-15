@@ -1,0 +1,63 @@
+{
+  "name": "widthhunt",
+  "version": "0.1.0",
+  "description": "Find the screen widths, side-panel widths and languages where a critical button stops being usable.",
+  "license": "MIT",
+  "author": "Víctor Barrera (https://github.com/victorbarrera1)",
+  "type": "module",
+  "bin": {
+    "widthhunt": "dist/cli.js",
+    "widthhunt-mcp": "dist/mcp.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run test/unit test/integration",
+    "test:browser": "npm run build && vitest run test/browser",
+    "test:mcp": "npm run build && node scripts/test-mcp.mjs",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "doctor": "node dist/cli.js doctor"
+  },
+  "keywords": [
+    "responsive",
+    "layout",
+    "playwright",
+    "accessibility",
+    "i18n",
+    "mcp",
+    "testing",
+    "viewport"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victorbarrera1/widthhunt.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "playwright": "1.66.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
