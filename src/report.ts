@@ -19,7 +19,8 @@ function rel(file: string | undefined, cwd: string): string | undefined {
 function intervalLine(iv: Interval, cwd: string): string[] {
   const lines: string[] = [];
   const container = iv.containerFrom !== null ? ` (container ${iv.containerFrom === iv.containerTo ? iv.containerFrom : `${iv.containerFrom}-${iv.containerTo}`}px)` : "";
-  const bounds = iv.exactBounds ? "exact bounds" : "bounds not exact";
+  const gaps = iv.unmeasuredInside > 0 ? `, ${iv.unmeasuredInside} px inside not measured` : "";
+  const bounds = `${iv.exactBounds ? "exact bounds" : "bounds not exact"}${gaps}`;
   lines.push(`  ${iv.severity === "blocked" ? "BLOCKED" : "VISUAL "} ${range(iv.fromWidth, iv.toWidth)}${container}  locale ${iv.locale}  panel ${iv.panelWidth}px  [${bounds}]`);
   lines.push(`    why: ${iv.firstFailure.issues.map((i) => `${i.kind}${i.element ? ` (${i.element})` : ""}`).join(", ")}`);
   lines.push(`    neighbours: ${iv.neighbours.before.width}px ${iv.neighbours.before.status}, ${iv.neighbours.after.width}px ${iv.neighbours.after.status}`);

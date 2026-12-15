@@ -159,8 +159,10 @@ export interface Interval {
   containerTo: number | null;
   /** Widths inside the interval that were actually measured. */
   measuredWidths: number[];
-  /** True when every pixel between fromWidth and toWidth was measured and both neighbours passed this severity. */
+  /** True when both edge neighbours were measured and do not share this severity, so the edges are known to the pixel. */
   exactBounds: boolean;
+  /** Pixels between fromWidth and toWidth that were not measured (sample mode); their status is assumed, not observed. */
+  unmeasuredInside: number;
   issueKinds: IssueKind[];
   firstFailure: {
     width: number;

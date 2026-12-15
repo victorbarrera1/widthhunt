@@ -75,8 +75,8 @@ export function buildIntervals(measurements: Measurement[], allMeasurements: Mea
         };
         const before = neighbour(from - 1);
         const after = neighbour(to + 1);
-        const contiguous = run.length === to - from + 1;
-        const exactBounds = contiguous && before.status !== "not-measured" && before.status !== severity && after.status !== "not-measured" && after.status !== severity;
+        const unmeasuredInside = to - from + 1 - run.length;
+        const exactBounds = before.status !== "not-measured" && before.status !== severity && after.status !== "not-measured" && after.status !== severity;
         const kinds = new Set<IssueKind>();
         for (const m of run) for (const iss of m.issues) if (iss.severity === severity) kinds.add(iss.kind);
         const containers = run.map((m) => m.containerWidth).filter((c): c is number => c !== null);
@@ -104,6 +104,7 @@ export function buildIntervals(measurements: Measurement[], allMeasurements: Mea
           containerTo: containers.length ? Math.max(...containers) : null,
           measuredWidths: run.map((m) => m.viewportWidth),
           exactBounds,
+          unmeasuredInside,
           issueKinds: [...kinds],
           firstFailure: { width: first.viewportWidth, issues: first.issues.filter((x) => x.severity === severity) },
           neighbours: { before, after },
