@@ -30,8 +30,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --dir test/unit --dir test/integration",
-    "test:browser": "npm run build && vitest run --dir test/browser",
+    "test": "vitest run test/unit test/integration",
+    "test:browser": "npm run build && vitest run test/browser",
     "test:mcp": "npm run build && node scripts/test-mcp.mjs",
     "demo": "npm run build && node scripts/demo.mjs",
     "doctor": "node dist/cli.js doctor"
