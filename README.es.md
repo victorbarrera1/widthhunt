@@ -4,6 +4,8 @@
 
 [English](README.md) · [Configuración](docs/config.md) · [Arquitectura](docs/architecture.md) · [Alternativas](docs/alternatives.md) · [Hoja de ruta](ROADMAP.md)
 
+![demo de widthhunt en la terminal](docs/demo.gif)
+
 Un botón de guardar que funciona a 375, 768 y 1280 px puede desaparecer entre 703 y 710 px, solo
 en español y solo con el panel lateral abierto. Las capturas por puntos de quiebre no ven franjas
 así. WidthHunt recorre cada píxel (o muestrea y refina), en cada idioma y ancho de panel que le
