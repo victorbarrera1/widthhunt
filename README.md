@@ -4,6 +4,8 @@
 
 [Español](README.es.md) · [Configuration](docs/config.md) · [Architecture](docs/architecture.md) · [Alternatives](docs/alternatives.md) · [Roadmap](ROADMAP.md)
 
+![widthhunt demo in the terminal](docs/demo.gif)
+
 A save button that works at 375, 768 and 1280 px can still vanish between 703 and 710 px, only in
 Spanish, only when the side panel is open. Breakpoint screenshots miss bands like that.
 WidthHunt sweeps every pixel (or samples and refines), in every language and panel width you

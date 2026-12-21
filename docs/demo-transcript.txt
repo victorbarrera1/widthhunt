@@ -1,0 +1,24 @@
+$ widthhunt scan --config examples/header.json --mode exact
+WidthHunt 0.1.0 · exact scan · 360-720px · locales en, es · panels 0px
+
+Blocking intervals (3):
+  BLOCKED 375-381px (container 375-381px)  locale en  panel 0px  [exact bounds]
+    why: click-intercepted (div.promo)
+    neighbours: 374px ok, 382px ok
+    same widths in es: blocked at all 7 widths
+  ...
+  BLOCKED 703-710px (container 703-710px)  locale es  panel 0px  [exact bounds]
+    why: not-visible
+    neighbours: 702px ok, 711px ok
+    same widths in en: ok at all 8 widths
+    screenshot: widthhunt-out/screenshots/es-p0-blocked-703-710.png
+    repro test: widthhunt-out/repro/es-p0-blocked-703-710.spec.ts
+
+Visual-only intervals (2), the control still works:
+  VISUAL  600-612px (container 600-612px)  locale en  panel 0px  [exact bounds]
+    why: label-clipped, page-overflow-x
+  ...
+
+Not counted as blocking: 42 width(s) where a decorative layer with pointer-events: none covers the control and the click still reaches it.
+
+Verdict: FAIL · 3 interval(s) where the control cannot be used.
